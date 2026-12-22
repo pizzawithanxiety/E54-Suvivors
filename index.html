@@ -462,14 +462,14 @@ const ERA_MAX   = 120;  // ERA list goes from #001 to this number
 
 /* ─────────── Tier rules (power in millions) ─────────── */
 const TIERS = [
-  { name:'Mythic',   min:260, range:'260M+',      color:'#ff8f7f', bg:'#5c1414' },
-  { name:'Legend',   min:180, range:'180–259M',   color:'#f5d77a', bg:'#5a4512' },
-  { name:'Hero',     min:140, range:'140–179M',   color:'#d4bdf5', bg:'#3b2a55' },
-  { name:'Master',   min:97,  range:'97–139M',    color:'#a9d4f0', bg:'#1d3b52' },
-  { name:'Elite',    min:70,  range:'70–96M',     color:'#a8e0bb', bg:'#1f4030' },
-  { name:'Vanguard', min:0,   range:'< 70M',      color:'#c3c8d0', bg:'#2b2f36' }
+  { name:'Mythic',   min:453, gt:true, range:'> 453M',  color:'#ff8f7f', bg:'#5c1414' },
+  { name:'Legend',   min:281, range:'281–453M',   color:'#f5d77a', bg:'#5a4512' },
+  { name:'Hero',     min:237, range:'237–280M',   color:'#d4bdf5', bg:'#3b2a55' },
+  { name:'Master',   min:162, range:'162–236M',   color:'#a9d4f0', bg:'#1d3b52' },
+  { name:'Elite',    min:116, range:'116–161M',   color:'#a8e0bb', bg:'#1f4030' },
+  { name:'Vanguard', min:0,   range:'< 116M',     color:'#c3c8d0', bg:'#2b2f36' }
 ];
-const tierOf = m => TIERS.find(t => m >= t.min) || TIERS[TIERS.length-1];
+const tierOf = m => TIERS.find(t => t.gt ? m > t.min : m >= t.min) || TIERS[TIERS.length-1];
 
 /* ─────────── Translations ─────────── */
 const I18N = {
