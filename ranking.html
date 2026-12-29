@@ -141,6 +141,17 @@ tr.sel td{background:#cfe0d255}
   .chronicle{gap:6px}.chronicle>div{padding:6px 10px;flex:1}
   .seals{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}.seal{width:40px;height:40px;font-size:13px}
 }
+@media (max-width:700px){
+  .cmpPick{gap:8px}.cmpPick>div{flex:1 1 40%}.cmpPick select{min-width:0;width:100%;font-size:16px}.vs{display:none}
+  .cmpT{table-layout:fixed;font-size:14px}
+  .cmpT th,.cmpT td{padding:7px 4px}
+  .cmpT th.c,.cmpT td.c{white-space:normal;word-break:break-word}
+  .cmpT th.c{letter-spacing:.04em}
+  #cmpHead th:first-child,#cmpStats td:first-child{width:28%}
+  #cmpHead2 th:first-child,#cmpRows td:first-child{width:12%}
+  .cmpT td.lbl{font-size:13px}
+  .cmpH{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -369,6 +380,7 @@ document.addEventListener('click',ev=>{const c=ev.target.closest('.erl,.seal');i
 let CMP=null;
 function stat(e){const r=BY[e],p=r.map(d=>d.pw),sum=p.reduce((a,b)=>a+b,0);
   return{total:sum,avg:sum/p.length,top1:p[0]||0,top10:p.slice(0,10).reduce((a,b)=>a+b,0)/Math.min(10,p.length),med:p[24]||0,c300:p.filter(x=>x>=3e8).length,c200:p.filter(x=>x>=2e8).length,rank:ERA_RANK[e]}}
+const M=x=>innerWidth<700?short(x):fmt(x);
 function renderCmp(){
   const A=document.getElementById('cA'),B=document.getElementById('cB'),C=document.getElementById('cC');
   if(!CMP){const opt=ERAS.map(e=>`<option value="${e}">Era ${pad(e)}</option>`).join('');A.innerHTML=opt;B.innerHTML=opt;
@@ -379,13 +391,13 @@ function renderCmp(){
   const es=CMP.filter(Boolean),S=es.map(stat);
   const head=`<tr><th></th>${es.map(e=>`<th class="c">Era ${pad(e)}</th>`).join('')}</tr>`;
   document.getElementById('cmpHead').innerHTML=head;
-  const rows=[['sTotal','total',short,1],['sAvg','avg',short,1],['sTop1','top1',fmt,1],['sTop10','top10',short,1],['sMed','med',fmt,1],['s300','c300',String,1],['s200','c200',String,1],['sRank','rank',v=>v+'º',-1]];
+  const rows=[['sTotal','total',short,1],['sAvg','avg',short,1],['sTop1','top1',M,1],['sTop10','top10',short,1],['sMed','med',M,1],['s300','c300',String,1],['s200','c200',String,1],['sRank','rank',v=>v+'º',-1]];
   document.getElementById('cmpStats').innerHTML=rows.map(([k,f,fm,dir])=>{const v=S.map(s=>s[f]);const best=dir>0?Math.max(...v):Math.min(...v);const tie=v.filter(x=>x===best).length>1;
     return `<tr><td class="lbl">${t(k)}</td>${v.map(x=>`<td class="c ${!tie&&x===best?'win':''}">${fm(x)}</td>`).join('')}</tr>`}).join('');
   document.getElementById('cmpHead2').innerHTML=`<tr><th>№</th>${es.map(e=>`<th class="c">Era ${pad(e)}</th>`).join('')}</tr>`;
   const wins=es.map(()=>0);let out='';
   for(let i=0;i<50;i++){const ds=es.map(e=>BY[e][i]);const v=ds.map(d=>d?d.pw:0);const best=Math.max(...v);const w=v.indexOf(best);if(v.filter(x=>x===best).length===1)wins[w]++;
-    out+=`<tr><td class="rk">${i+1}</td>${ds.map((d,j)=>`<td class="c ${j===w&&v.filter(x=>x===best).length===1?'win':''}">${d?fmt(d.pw)+'<span class="sm">'+esc(d.name)+'</span>':'–'}</td>`).join('')}</tr>`}
+    out+=`<tr><td class="rk">${i+1}</td>${ds.map((d,j)=>`<td class="c ${j===w&&v.filter(x=>x===best).length===1?'win':''}">${d?M(d.pw)+'<span class="sm">'+esc(d.name)+'</span>':'–'}</td>`).join('')}</tr>`}
   document.getElementById('cmpRows').innerHTML=out+`<tr><td></td>${wins.map(n=>`<td class="c"><b>${n}</b> / 50</td>`).join('')}</tr>`;
   const all=ERAS.map(e=>[e,stat(e)]).sort((a,b)=>b[1].total-a[1].total);const mx=all[0][1].total;
   document.getElementById('eraRank').innerHTML=all.map(([e,s],i)=>`<tr class="${es.includes(e)?'sel':''}"><td class="rk">${i+1}</td><td><span class="erl" data-e="${e}">Era ${pad(e)}</span><div class="quill" style="width:${(s.total/mx*100).toFixed(1)}%"></div></td><td class="pw">${short(s.total)}</td><td class="pw mobhide">${short(s.avg)}</td><td class="pw mobhide">${short(s.top1)}</td></tr>`).join('');
