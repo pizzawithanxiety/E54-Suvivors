@@ -113,6 +113,20 @@ footer .src{font-style:italic;font-size:14px}
 footer .sig{font-family:var(--hf);font-weight:700;font-size:26px;color:var(--cream);margin-top:6px}
 footer .sig span{font-size:22px}
 
+.cmpPick{display:flex;flex-wrap:wrap;align-items:end;justify-content:center;gap:12px;margin:26px 0 18px}
+.cmpPick label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink-3);margin-bottom:6px}
+.cmpPick select{font-family:var(--hf);font-weight:700;font-size:18px;color:var(--forest);background:var(--cream);border:1px solid var(--cream-3);border-radius:10px;padding:8px 12px;min-width:140px;cursor:pointer;outline:none}
+.cmpPick select:focus{border-color:var(--forest)}
+.vs{font-family:var(--hf);font-style:italic;color:var(--brass);font-size:20px;padding-bottom:8px}
+.cmpT th.c,.cmpT td.c{text-align:right;white-space:nowrap}
+.cmpT td.lbl{color:var(--ink-2);font-size:15px}
+.cmpT td.win{background:#cfe0d266;color:var(--forest);font-weight:700}
+#cmpStats td.win::after{content:" \2713";font-size:13px}
+.cmpT .sm{display:block;font-size:13px;color:var(--ink-3);font-weight:400;white-space:normal;word-break:break-word}
+.cmpH{font-family:var(--hf);color:var(--forest);font-size:24px;margin:34px 0 6px;text-align:center}
+.score{text-align:center;margin:12px 0 0;color:var(--ink-2);font-style:italic}
+.score b{color:var(--forest);font-style:normal}
+tr.sel td{background:#cfe0d255}
 @media (max-width:640px){
   body{font-size:16px}
   .bar-top{padding:12px 14px}
@@ -149,6 +163,7 @@ footer .sig span{font-size:22px}
     <button class="tab on" data-p="era" data-t="tabEra">By era</button>
     <button class="tab" data-p="all" data-t="tabAll">Search all</button>
     <button class="tab" data-p="top" data-t="tabTop">The first of each era</button>
+    <button class="tab" data-p="cmp" data-t="tabCmp">Compare eras</button>
   </nav>
 
   <div id="loadBox" class="loading"><div class="q">&#10047;</div><div data-t="loading">Loading…</div></div>
@@ -194,6 +209,24 @@ footer .sig span{font-size:22px}
     </table>
   </section>
 
+  <section class="panel" id="p-cmp">
+    <div class="cmpPick">
+      <div><label data-t="eraA">Era 1</label><select id="cA"></select></div>
+      <span class="vs">vs</span>
+      <div><label data-t="eraB">Era 2</label><select id="cB"></select></div>
+      <span class="vs">vs</span>
+      <div><label data-t="eraC">Era 3 (optional)</label><select id="cC"></select></div>
+    </div>
+    <table class="ledger cmpT"><thead id="cmpHead"></thead><tbody id="cmpStats"></tbody></table>
+    <h3 class="cmpH" data-t="byRank">Rank by rank</h3>
+    <table class="ledger cmpT"><thead id="cmpHead2"></thead><tbody id="cmpRows"></tbody></table>
+    <h3 class="cmpH" data-t="allEras">All eras by total power</h3>
+    <table class="ledger">
+      <thead><tr><th>№</th><th data-t="era">Era</th><th class="r" data-t="total">Total top 50</th><th class="r mobhide" data-t="avg">Average</th><th class="r mobhide">#1</th></tr></thead>
+      <tbody id="eraRank"></tbody>
+    </table>
+  </section>
+
   <footer>
     <div class="rule">&#10087;</div>
     <div class="src" data-t="src">Data: Peter bot (Sigarme Discord)</div>
@@ -220,6 +253,15 @@ const T={
   more:'Mostrar más',found:'{n} encontrados',sortBy:'Ordenar por',sortEra:'Era',sortPw:'Poder',of:'de',players:'jugadores',
   src:'Datos: bot Peter (Discord Sigarme)',err:'No se pudieron cargar los datos. Recarga la página.',none:'No se encontró ningún jugador.'}
 };
+Object.assign(T.en,{tabCmp:'Compare eras',eraA:'Era 1',eraB:'Era 2',eraC:'Era 3 (optional)',none3:'— none —',byRank:'Rank by rank',allEras:'All eras by total power',
+  sTotal:'Total top 50',sAvg:'Average top 50',sTop1:'#1 power',sTop10:'Average top 10',sMed:'Power of #25',s300:'Players ≥ 300M',s200:'Players ≥ 200M',sRank:'Era strength',
+  wins:'Rank-by-rank wins',stronger:'stronger'});
+Object.assign(T.pt,{tabCmp:'Comparar eras',eraA:'Era 1',eraB:'Era 2',eraC:'Era 3 (opcional)',none3:'— nenhuma —',byRank:'Posição por posição',allEras:'Todas as eras por poder total',
+  sTotal:'Total top 50',sAvg:'Média top 50',sTop1:'Poder do nº1',sTop10:'Média top 10',sMed:'Poder do 25º',s300:'Jogadores ≥ 300M',s200:'Jogadores ≥ 200M',sRank:'Força da era',
+  wins:'Vitórias posição a posição',stronger:'mais forte'});
+Object.assign(T.es,{tabCmp:'Comparar eras',eraA:'Era 1',eraB:'Era 2',eraC:'Era 3 (opcional)',none3:'— ninguna —',byRank:'Puesto por puesto',allEras:'Todas las eras por poder total',
+  sTotal:'Total top 50',sAvg:'Media top 50',sTop1:'Poder del nº1',sTop10:'Media top 10',sMed:'Poder del 25º',s300:'Jugadores ≥ 300M',s200:'Jugadores ≥ 200M',sRank:'Fuerza de la era',
+  wins:'Victorias puesto a puesto',stronger:'más fuerte'});
 let L=(()=>{try{const s=localStorage.getItem('e54lang');if(s&&T[s])return s}catch(e){}const n=(navigator.language||'en').slice(0,2);return T[n]?n:'en'})();
 const t=k=>(T[L]&&T[L][k])||T.en[k]||k;
 let DATA=null, ERAS=[], BY={}, UPD='', eraIdx=0, ERA_RANK={}, topSort='era';
@@ -228,7 +270,7 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
   document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
-  if(DATA){renderUpdated();renderEra();renderAll();renderTop()}
+  if(DATA){renderUpdated();renderEra();renderAll();renderTop();renderCmp()}
 }
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('e54lang',L)}catch(e){}applyLang()});
 
@@ -323,6 +365,31 @@ function renderTop(){
 document.querySelectorAll('.sortrow button').forEach(b=>b.onclick=()=>{topSort=b.dataset.s;renderTop()});
 
 document.addEventListener('click',ev=>{const c=ev.target.closest('.erl,.seal');if(!c)return;goEra(+c.dataset.e);if(c.classList.contains('erl'))window.scrollTo({top:0,behavior:'smooth'})});
+
+let CMP=null;
+function stat(e){const r=BY[e],p=r.map(d=>d.pw),sum=p.reduce((a,b)=>a+b,0);
+  return{total:sum,avg:sum/p.length,top1:p[0]||0,top10:p.slice(0,10).reduce((a,b)=>a+b,0)/Math.min(10,p.length),med:p[24]||0,c300:p.filter(x=>x>=3e8).length,c200:p.filter(x=>x>=2e8).length,rank:ERA_RANK[e]}}
+function renderCmp(){
+  const A=document.getElementById('cA'),B=document.getElementById('cB'),C=document.getElementById('cC');
+  if(!CMP){const opt=ERAS.map(e=>`<option value="${e}">Era ${pad(e)}</option>`).join('');A.innerHTML=opt;B.innerHTML=opt;
+    const e0=ERAS[eraIdx];CMP=[e0,ERAS[eraIdx+1]??ERAS[eraIdx-1],0];
+    [A,B,C].forEach((s,i)=>s.onchange=()=>{CMP[i]=+s.value;renderCmp()})}
+  C.innerHTML=`<option value="0">${t('none3')}</option>`+ERAS.map(e=>`<option value="${e}">Era ${pad(e)}</option>`).join('');
+  A.value=CMP[0];B.value=CMP[1];C.value=CMP[2];
+  const es=CMP.filter(Boolean),S=es.map(stat);
+  const head=`<tr><th></th>${es.map(e=>`<th class="c">Era ${pad(e)}</th>`).join('')}</tr>`;
+  document.getElementById('cmpHead').innerHTML=head;
+  const rows=[['sTotal','total',short,1],['sAvg','avg',short,1],['sTop1','top1',fmt,1],['sTop10','top10',short,1],['sMed','med',fmt,1],['s300','c300',String,1],['s200','c200',String,1],['sRank','rank',v=>v+'º',-1]];
+  document.getElementById('cmpStats').innerHTML=rows.map(([k,f,fm,dir])=>{const v=S.map(s=>s[f]);const best=dir>0?Math.max(...v):Math.min(...v);const tie=v.filter(x=>x===best).length>1;
+    return `<tr><td class="lbl">${t(k)}</td>${v.map(x=>`<td class="c ${!tie&&x===best?'win':''}">${fm(x)}</td>`).join('')}</tr>`}).join('');
+  document.getElementById('cmpHead2').innerHTML=`<tr><th>№</th>${es.map(e=>`<th class="c">Era ${pad(e)}</th>`).join('')}</tr>`;
+  const wins=es.map(()=>0);let out='';
+  for(let i=0;i<50;i++){const ds=es.map(e=>BY[e][i]);const v=ds.map(d=>d?d.pw:0);const best=Math.max(...v);const w=v.indexOf(best);if(v.filter(x=>x===best).length===1)wins[w]++;
+    out+=`<tr><td class="rk">${i+1}</td>${ds.map((d,j)=>`<td class="c ${j===w&&v.filter(x=>x===best).length===1?'win':''}">${d?fmt(d.pw)+'<span class="sm">'+esc(d.name)+'</span>':'–'}</td>`).join('')}</tr>`}
+  document.getElementById('cmpRows').innerHTML=out+`<tr><td></td>${wins.map(n=>`<td class="c"><b>${n}</b> / 50</td>`).join('')}</tr>`;
+  const all=ERAS.map(e=>[e,stat(e)]).sort((a,b)=>b[1].total-a[1].total);const mx=all[0][1].total;
+  document.getElementById('eraRank').innerHTML=all.map(([e,s],i)=>`<tr class="${es.includes(e)?'sel':''}"><td class="rk">${i+1}</td><td><span class="erl" data-e="${e}">Era ${pad(e)}</span><div class="quill" style="width:${(s.total/mx*100).toFixed(1)}%"></div></td><td class="pw">${short(s.total)}</td><td class="pw mobhide">${short(s.avg)}</td><td class="pw mobhide">${short(s.top1)}</td></tr>`).join('');
+}
 
 function showPanel(p){
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
