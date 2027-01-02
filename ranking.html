@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Power Ranking · Top 50 of every Era</title>
-<meta name="description" content="Age of Empires Mobile – Top 50 personal power of every era (002–092)">
+<title>Power Ranking · Top 100 of every Era</title>
+<meta name="description" content="Age of Empires Mobile – Top 100 personal power of every era (002–092)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -165,7 +165,7 @@ tr.sel td{background:#cfe0d255}
   <header>
     <div class="eyebrow">Age of Empires Mobile</div>
     <h1 data-t="title">Power Ranking</h1>
-    <div class="sub" data-t="sub">The 50 strongest players of every era, 002 to 092</div>
+    <div class="sub" data-t="sub">The 100 strongest players of every era, 002 to 092</div>
     <div class="rule">&#10087;</div>
     <div class="updated" id="updated" data-t="loading">Loading…</div>
   </header>
@@ -187,7 +187,7 @@ tr.sel td{background:#cfe0d255}
     </div>
     <div class="seals" id="seals"></div>
     <div class="chronicle">
-      <div><span data-t="total">Total top 50</span><b id="stTotal">–</b></div>
+      <div><span data-t="total">Total top 100</span><b id="stTotal">–</b></div>
       <div><span data-t="avg">Average</span><b id="stAvg">–</b></div>
       <div><span data-t="rankEra">Era strength</span><b id="stRank">–</b></div>
     </div>
@@ -233,7 +233,7 @@ tr.sel td{background:#cfe0d255}
     <table class="ledger cmpT"><thead id="cmpHead2"></thead><tbody id="cmpRows"></tbody></table>
     <h3 class="cmpH" data-t="allEras">All eras by total power</h3>
     <table class="ledger">
-      <thead><tr><th>№</th><th data-t="era">Era</th><th class="r" data-t="total">Total top 50</th><th class="r mobhide" data-t="avg">Average</th><th class="r mobhide">#1</th></tr></thead>
+      <thead><tr><th>№</th><th data-t="era">Era</th><th class="r" data-t="total">Total top 100</th><th class="r mobhide" data-t="avg">Average</th><th class="r mobhide">#1</th></tr></thead>
       <tbody id="eraRank"></tbody>
     </table>
   </section>
@@ -248,30 +248,30 @@ tr.sel td{background:#cfe0d255}
 <script>
 const SHEET='1jxHez7NJ2JVR36AIBCE1jZnvR5BmKJl7uo_GkKL1jck';
 const T={
- en:{back:'Migration site',title:'Power Ranking',sub:'The 50 strongest players of every era, 002 to 092',loading:'Loading…',updated:'Updated',
-  tabEra:'By era',tabAll:'Search all',tabTop:'The first of each era',chooseEra:'Choose the era',tapSeals:'tap to see all eras',total:'Total top 50',avg:'Average',rankEra:'Era strength',
+ en:{back:'Migration site',title:'Power Ranking',sub:'The 100 strongest players of every era, 002 to 092',loading:'Loading…',updated:'Updated',
+  tabEra:'By era',tabAll:'Search all',tabTop:'The first of each era',chooseEra:'Choose the era',tapSeals:'tap to see all eras',total:'Total top 100',avg:'Average',rankEra:'Era strength',
   player:'Player',power:'Power',era:'Era',posEra:'Rank in era',searchName:'Player name',searchPh:'Type a name…',minPower:'Minimum power',millions:'in millions (200 = 200M)',
   more:'Show more',found:'{n} found',sortBy:'Sort by',sortEra:'Era',sortPw:'Power',of:'of',players:'players',
   src:'Data: Peter bot (Sigarme Discord)',err:'The data could not be loaded. Please refresh the page.',none:'No player found.'},
- pt:{back:'Site de migração',title:'Ranking de Poder',sub:'Os 50 jogadores mais fortes de cada era, 002 a 092',loading:'Carregando…',updated:'Atualizado em',
-  tabEra:'Por era',tabAll:'Buscar em todas',tabTop:'O primeiro de cada era',chooseEra:'Escolha a era',tapSeals:'toque para ver todas as eras',total:'Total top 50',avg:'Média',rankEra:'Força da era',
+ pt:{back:'Site de migração',title:'Ranking de Poder',sub:'Os 100 jogadores mais fortes de cada era, 002 a 092',loading:'Carregando…',updated:'Atualizado em',
+  tabEra:'Por era',tabAll:'Buscar em todas',tabTop:'O primeiro de cada era',chooseEra:'Escolha a era',tapSeals:'toque para ver todas as eras',total:'Total top 100',avg:'Média',rankEra:'Força da era',
   player:'Jogador',power:'Poder',era:'Era',posEra:'Posição na era',searchName:'Nome do jogador',searchPh:'Digite um nome…',minPower:'Poder mínimo',millions:'em milhões (200 = 200M)',
   more:'Mostrar mais',found:'{n} encontrados',sortBy:'Ordenar por',sortEra:'Era',sortPw:'Poder',of:'de',players:'jogadores',
   src:'Dados: bot Peter (Discord Sigarme)',err:'Não foi possível carregar os dados. Atualize a página.',none:'Nenhum jogador encontrado.'},
- es:{back:'Web de migración',title:'Ranking de Poder',sub:'Los 50 jugadores más fuertes de cada era, 002 a 092',loading:'Cargando…',updated:'Actualizado el',
-  tabEra:'Por era',tabAll:'Buscar en todas',tabTop:'El primero de cada era',chooseEra:'Elige la era',tapSeals:'toca para ver todas las eras',total:'Total top 50',avg:'Media',rankEra:'Fuerza de la era',
+ es:{back:'Web de migración',title:'Ranking de Poder',sub:'Los 100 jugadores más fuertes de cada era, 002 a 092',loading:'Cargando…',updated:'Actualizado el',
+  tabEra:'Por era',tabAll:'Buscar en todas',tabTop:'El primero de cada era',chooseEra:'Elige la era',tapSeals:'toca para ver todas las eras',total:'Total top 100',avg:'Media',rankEra:'Fuerza de la era',
   player:'Jugador',power:'Poder',era:'Era',posEra:'Puesto en la era',searchName:'Nombre del jugador',searchPh:'Escribe un nombre…',minPower:'Poder mínimo',millions:'en millones (200 = 200M)',
   more:'Mostrar más',found:'{n} encontrados',sortBy:'Ordenar por',sortEra:'Era',sortPw:'Poder',of:'de',players:'jugadores',
   src:'Datos: bot Peter (Discord Sigarme)',err:'No se pudieron cargar los datos. Recarga la página.',none:'No se encontró ningún jugador.'}
 };
 Object.assign(T.en,{tabCmp:'Compare eras',eraA:'Era 1',eraB:'Era 2',eraC:'Era 3 (optional)',none3:'— none —',byRank:'Rank by rank',allEras:'All eras by total power',
-  sTotal:'Total top 50',sAvg:'Average top 50',sTop1:'#1 power',sTop10:'Average top 10',sMed:'Power of #25',s300:'Players ≥ 300M',s200:'Players ≥ 200M',sRank:'Era strength',
+  sTotal:'Total top 100',sAvg:'Average top 100',sTop1:'#1 power',sTop10:'Average top 10',sMed:'Power of #50',s300:'Players ≥ 300M',s200:'Players ≥ 200M',sRank:'Era strength',
   wins:'Rank-by-rank wins',stronger:'stronger'});
 Object.assign(T.pt,{tabCmp:'Comparar eras',eraA:'Era 1',eraB:'Era 2',eraC:'Era 3 (opcional)',none3:'— nenhuma —',byRank:'Posição por posição',allEras:'Todas as eras por poder total',
-  sTotal:'Total top 50',sAvg:'Média top 50',sTop1:'Poder do nº1',sTop10:'Média top 10',sMed:'Poder do 25º',s300:'Jogadores ≥ 300M',s200:'Jogadores ≥ 200M',sRank:'Força da era',
+  sTotal:'Total top 100',sAvg:'Média top 100',sTop1:'Poder do nº1',sTop10:'Média top 10',sMed:'Poder do 50º',s300:'Jogadores ≥ 300M',s200:'Jogadores ≥ 200M',sRank:'Força da era',
   wins:'Vitórias posição a posição',stronger:'mais forte'});
 Object.assign(T.es,{tabCmp:'Comparar eras',eraA:'Era 1',eraB:'Era 2',eraC:'Era 3 (opcional)',none3:'— ninguna —',byRank:'Puesto por puesto',allEras:'Todas las eras por poder total',
-  sTotal:'Total top 50',sAvg:'Media top 50',sTop1:'Poder del nº1',sTop10:'Media top 10',sMed:'Poder del 25º',s300:'Jugadores ≥ 300M',s200:'Jugadores ≥ 200M',sRank:'Fuerza de la era',
+  sTotal:'Total top 100',sAvg:'Media top 100',sTop1:'Poder del nº1',sTop10:'Media top 10',sMed:'Poder del 50º',s300:'Jugadores ≥ 300M',s200:'Jugadores ≥ 200M',sRank:'Fuerza de la era',
   wins:'Victorias puesto a puesto',stronger:'más fuerte'});
 let L=(()=>{try{const s=localStorage.getItem('e54lang');if(s&&T[s])return s}catch(e){}const n=(navigator.language||'en').slice(0,2);return T[n]?n:'en'})();
 const t=k=>(T[L]&&T[L][k])||T.en[k]||k;
@@ -306,7 +306,7 @@ function gviz(params){
 async function load(){
   try{
     const [tb,info]=await Promise.all([
-      gviz('sheet=Top50&headers=1&tq='+encodeURIComponent('select A,B,C,D')),
+      gviz('sheet=Top100&headers=1&tq='+encodeURIComponent('select A,B,C,D')),
       gviz('sheet=Buscador&range=B3&headers=0').catch(()=>null)
     ]);
     DATA=[];
@@ -379,7 +379,7 @@ document.addEventListener('click',ev=>{const c=ev.target.closest('.erl,.seal');i
 
 let CMP=null;
 function stat(e){const r=BY[e],p=r.map(d=>d.pw),sum=p.reduce((a,b)=>a+b,0);
-  return{total:sum,avg:sum/p.length,top1:p[0]||0,top10:p.slice(0,10).reduce((a,b)=>a+b,0)/Math.min(10,p.length),med:p[24]||0,c300:p.filter(x=>x>=3e8).length,c200:p.filter(x=>x>=2e8).length,rank:ERA_RANK[e]}}
+  return{total:sum,avg:sum/p.length,top1:p[0]||0,top10:p.slice(0,10).reduce((a,b)=>a+b,0)/Math.min(10,p.length),med:p[49]||0,c300:p.filter(x=>x>=3e8).length,c200:p.filter(x=>x>=2e8).length,rank:ERA_RANK[e]}}
 const M=x=>innerWidth<700?short(x):fmt(x);
 function renderCmp(){
   const A=document.getElementById('cA'),B=document.getElementById('cB'),C=document.getElementById('cC');
@@ -396,9 +396,9 @@ function renderCmp(){
     return `<tr><td class="lbl">${t(k)}</td>${v.map(x=>`<td class="c ${!tie&&x===best?'win':''}">${fm(x)}</td>`).join('')}</tr>`}).join('');
   document.getElementById('cmpHead2').innerHTML=`<tr><th>№</th>${es.map(e=>`<th class="c">Era ${pad(e)}</th>`).join('')}</tr>`;
   const wins=es.map(()=>0);let out='';
-  for(let i=0;i<50;i++){const ds=es.map(e=>BY[e][i]);const v=ds.map(d=>d?d.pw:0);const best=Math.max(...v);const w=v.indexOf(best);if(v.filter(x=>x===best).length===1)wins[w]++;
+  for(let i=0;i<100;i++){const ds=es.map(e=>BY[e][i]);const v=ds.map(d=>d?d.pw:0);const best=Math.max(...v);const w=v.indexOf(best);if(v.filter(x=>x===best).length===1)wins[w]++;
     out+=`<tr><td class="rk">${i+1}</td>${ds.map((d,j)=>`<td class="c ${j===w&&v.filter(x=>x===best).length===1?'win':''}">${d?M(d.pw)+'<span class="sm">'+esc(d.name)+'</span>':'–'}</td>`).join('')}</tr>`}
-  document.getElementById('cmpRows').innerHTML=out+`<tr><td></td>${wins.map(n=>`<td class="c"><b>${n}</b> / 50</td>`).join('')}</tr>`;
+  document.getElementById('cmpRows').innerHTML=out+`<tr><td></td>${wins.map(n=>`<td class="c"><b>${n}</b> / 100</td>`).join('')}</tr>`;
   const all=ERAS.map(e=>[e,stat(e)]).sort((a,b)=>b[1].total-a[1].total);const mx=all[0][1].total;
   document.getElementById('eraRank').innerHTML=all.map(([e,s],i)=>`<tr class="${es.includes(e)?'sel':''}"><td class="rk">${i+1}</td><td><span class="erl" data-e="${e}">Era ${pad(e)}</span><div class="quill" style="width:${(s.total/mx*100).toFixed(1)}%"></div></td><td class="pw">${short(s.total)}</td><td class="pw mobhide">${short(s.avg)}</td><td class="pw mobhide">${short(s.top1)}</td></tr>`).join('');
 }
